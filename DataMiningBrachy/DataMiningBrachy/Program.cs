@@ -1,31 +1,45 @@
 ﻿using DataBaseFileManager;
-using FindingHighModulationPatients;
-using FindingHAPatients;
-using SendEmailCSharp;
 using DataMiningCervix;
+using DataWritingTools;
+using FindingHAPatients;
+using FindingHighModulationPatients;
+using SendEmailCSharp;
+using TreatmentTimeStamps;
 namespace DataMining
 {
     class Program
     {
         static void QueryAria()
         {
-            List<PatientAriaQuery> patients = AriaQueryActivities.QueryAria();
-            string csv_path = ".\\Results.csv";
-            string directoryPath = Path.GetDirectoryName(csv_path);
-            if (string.IsNullOrEmpty(directoryPath))
-                directoryPath = ".";
-            AriaQueryActivities.PatientListToCSV(patients, csv_path);
+            
+        }
+        public static void CreateAriaCSVForDataMining()
+        {
+            // Code to create the CSV file that will determine what patients have been updated and need to be rerun
+            MainRun.Update();
         }
         static void Main(string[] args)
         {
-            DataMiningCervixClass.MainRun();
+            //DataMiningCervixClass.MainRun();
+            //DataMiningAstroClass.MainRun();
+            CreateAriaCSVForDataMining();
+            FileSync.SyncFilesParallel(@"\\ad.ucsd.edu\ahs\CANC\RADONC\BMAnderson\DataBases", @"C:\Users\BRA008\Modular_Projects\LocalDatabases", maxDegreeOfParallelism: -1);
+            //UpdatingTools.RunUpdate();
+            //UpdatingTools.UpdatePatients();
+            //return;
+            //TreatmentTimeStamps.Main.MainRun();
+
+            //return;
+            //
+            //DataMiningImaging.MainImaging();
+            //DataMiningCervixClass.MainRun();
             //string[] k = { "BrianAnderson@health.ucsd.edu" };
             //SendEmailClass.SendEmail("rmanger@health.ucsd.edu", k, "Great email!", "I love it, great job");
             //DataMiningImaging.MainImaging();
-            QueryAria();
+            //QueryAria();
+
             return;
-            //MainRun.Update();
-            //FileSync.SyncFilesParallel(@"\\ad.ucsd.edu\ahs\CANC\RADONC\BMAnderson\DataBases", @"C:\Users\BRA008\Modular_Projects\LocalDatabases", maxDegreeOfParallelism: -1);
+            
             //return;
             //FindModulationPatientsClass findModulationPatients = new FindModulationPatientsClass();
             //findModulationPatients.Main(args);

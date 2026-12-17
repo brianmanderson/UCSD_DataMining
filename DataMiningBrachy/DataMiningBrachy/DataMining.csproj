@@ -17,7 +17,9 @@
     <ProjectReference Include="..\..\..\Make_Raystation_Data_StructureCSharp\DataBaseStructure\DataBaseStructure.csproj" />
     <ProjectReference Include="..\..\..\Make_Raystation_Data_StructureCSharp\DataWritingTools\DataWritingTools.csproj" />
     <ProjectReference Include="..\..\..\Make_Raystation_Data_StructureCSharp\PatientFileManagerCSharp\DataBaseFileManager.csproj" />
+    <ProjectReference Include="..\..\..\Make_Raystation_Data_StructureCSharp\UpdatingToolsLibrary\UpdatingToolsLibrary.csproj" />
     <ProjectReference Include="..\..\..\SendEmailCSharp\SendEmailCSharp.csproj" />
+    <ProjectReference Include="..\..\..\UCSD_AriaCSharpQueries\TreatmentTimeStamps\TreatmentTimeStamps.csproj" />
     <ProjectReference Include="..\..\..\UCSD_DataMiningHighMod\FindingHighModulationPatients\FindingHighModulationPatients.csproj" />
     <ProjectReference Include="..\..\..\UCSD_DataMining\FindingHAPatients\FindingHAPatients.csproj" />
   </ItemGroup>

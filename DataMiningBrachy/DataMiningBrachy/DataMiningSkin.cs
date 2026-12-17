@@ -45,51 +45,49 @@ namespace DataMining
                         }
                         if (planClass.PlanType == "Brachy")
                         {
-                            foreach (ApplicatorSetClass applicatorSet in planClass.ApplicatorSets)
+                            ApplicatorSetClass applicatorSet = planClass.ApplicatorSet;
+                            PrescriptionClass prescription = applicatorSet.Prescription;
+                            if (prescription == null)
                             {
-                                PrescriptionClass prescription = applicatorSet.Prescription;
-                                if (prescription == null)
+                                continue;
+                            }
+                            foreach (var target in prescription.PrescriptionTargets)
+                            {
+                                if (target.DosePerFraction == 600 && target.NumberOfFractions == 5)
                                 {
                                     continue;
                                 }
-                                foreach (var target in prescription.PrescriptionTargets)
+                                if (target.Type == "Depth")
                                 {
-                                    if (target.DosePerFraction == 600 && target.NumberOfFractions == 5)
+                                    is_skin = true;
+                                    OutPatientSkin outPatient = new OutPatientSkin()
                                     {
-                                        continue;
-                                    }
-                                    if (target.Type == "Depth")
-                                    {
-                                        is_skin = true;
-                                        OutPatientSkin outPatient = new OutPatientSkin()
-                                        {
-                                            PatientID = patient.MRN,
-                                            Year = planClass.Review.ReviewTime.Year,
-                                            DateTreated = $"{planClass.Review.ReviewTime.Month:D2}" +
-                                                            $"/{planClass.Review.ReviewTime.Day:D2}" +
-                                                            $"/{planClass.Review.ReviewTime.Year}",
-                                            TreatmentType = planClass.PlanType,
-                                            CourseName = course.Name,
-                                            PlanName = planClass.PlanName,
-                                            Type = target.Type,
-                                            Depth = target.Value,
-                                            Notes = prescription.Notes.Replace("\n", " ").Replace("\r", " ")
-                                        };
-                                        added = true;
-                                        outPatients.Add(outPatient);
-                                        break;
-                                    }
-                                }
-                                if (added)
-                                {
+                                        PatientID = patient.MRN,
+                                        Year = planClass.Review.ReviewTime.Year,
+                                        DateTreated = $"{planClass.Review.ReviewTime.Month:D2}" +
+                                                        $"/{planClass.Review.ReviewTime.Day:D2}" +
+                                                        $"/{planClass.Review.ReviewTime.Year}",
+                                        TreatmentType = planClass.PlanType,
+                                        CourseName = course.Name,
+                                        PlanName = planClass.PlanName,
+                                        Type = target.Type,
+                                        Depth = target.Value,
+                                        Notes = prescription.Notes.Replace("\n", " ").Replace("\r", " ")
+                                    };
+                                    added = true;
+                                    outPatients.Add(outPatient);
                                     break;
                                 }
-                                if (added)
-                                {
-                                    break;
-                                }
-
                             }
+                            if (added)
+                            {
+                                break;
+                            }
+                            if (added)
+                            {
+                                break;
+                            }
+
                         }
                         if (is_skin)
                         {

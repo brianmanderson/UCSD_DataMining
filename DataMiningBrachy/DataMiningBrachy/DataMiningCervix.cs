@@ -26,6 +26,7 @@ namespace DataMiningCervix
             {
                 foreach (CourseClass course in patient.Courses)
                 {
+                    bool searchOn = true;
                     foreach (DiagnosisCodeClass diagCode in course.DiagnosisCodes)
                     {
                         if (diagCode.DiagnosisCode.Contains("C53.0") || 
@@ -46,6 +47,34 @@ namespace DataMiningCervix
                                     PlanName = planClass.PlanName,
                                 };
                                 outPatients.Add(outPatient);
+                                searchOn = false;
+                            }
+                        }
+                    }
+                    if (searchOn)
+                    {
+                        foreach (TreatmentPlanClass treatmentPlan in course.TreatmentPlans)
+                        {
+                            if (treatmentPlan.PlanType != "Brachy")
+                            {
+                                continue;
+                            }
+                            PrescriptionClass prescription = treatmentPlan.ApplicatorSet.Prescription;
+                            if (prescription == null)
+                            {
+                                continue;
+                            }
+                            if (prescription.Name.Contains("Cervix"))
+                            {
+                                CervixPatient outPatient = new CervixPatient()
+                                {
+                                    MRN = patient.MRN,
+                                    Review = treatmentPlan.Review.ReviewTime.ToString(),
+                                    Type = treatmentPlan.PlanType,
+                                    CourseName = course.Name,
+                                    PlanName = treatmentPlan.PlanName,
+                                };
+                                outPatients.Add(outPatient);
                             }
                         }
                     }
@@ -58,14 +87,15 @@ namespace DataMiningCervix
         {
             string dataDirectory = @"\\ad.ucsd.edu\ahs\CANC\RADONC\BMAnderson\DataBases";
             List<string> jsonFiles = new List<string>();
+            jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2026", jsonFiles, "*.json", SearchOption.AllDirectories);
             jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2025", jsonFiles, "*.json", SearchOption.AllDirectories);
             jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2024", jsonFiles, "*.json", SearchOption.AllDirectories);
             jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2023", jsonFiles, "*.json", SearchOption.AllDirectories);
             jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2022", jsonFiles, "*.json", SearchOption.AllDirectories);
             jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2021", jsonFiles, "*.json", SearchOption.AllDirectories);
             jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2020", jsonFiles, "*.json", SearchOption.AllDirectories);
-            jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2019", jsonFiles, "*.json", SearchOption.AllDirectories);
-            jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2018", jsonFiles, "*.json", SearchOption.AllDirectories);
+            //jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2019", jsonFiles, "*.json", SearchOption.AllDirectories);
+            //jsonFiles = AriaDataBaseJsonReader.ReturnPatientFileNames(@"C:\Users\BRA008\Modular_Projects\LocalDatabases\2018", jsonFiles, "*.json", SearchOption.AllDirectories);
             List<PatientClass> allPatients = new List<PatientClass>();
             allPatients = AriaDataBaseJsonReader.ReadPatientFiles(jsonFiles);
             var cervixPatients = FindCervixPatients(allPatients);

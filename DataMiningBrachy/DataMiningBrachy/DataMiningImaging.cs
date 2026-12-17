@@ -47,79 +47,77 @@ namespace DataMining
 
                         if (planClass.PlanType == "Brachy")
                         {
-                            foreach (ApplicatorSetClass applicatorSet in planClass.ApplicatorSets)
+                            ApplicatorSetClass applicatorSet = planClass.ApplicatorSet;
+                            PrescriptionClass prescription = applicatorSet.Prescription;
+                            if (prescription == null)
                             {
-                                PrescriptionClass prescription = applicatorSet.Prescription;
-                                if (prescription == null)
+                                continue;
+                            }
+                            foreach (var target in prescription.PrescriptionTargets)
+                            {
+                                if ((target.DosePerFraction != 600 || target.NumberOfFractions != 5) && (target.DosePerFraction != 700 || target.NumberOfFractions != 3))
                                 {
                                     continue;
                                 }
-                                foreach (var target in prescription.PrescriptionTargets)
+                                if (target.Type == "Depth")
                                 {
-                                    if ((target.DosePerFraction != 600 || target.NumberOfFractions != 5) && (target.DosePerFraction != 700 || target.NumberOfFractions != 3))
+                                    is_cylinder = true;
+                                    OutPatient outPatient = new OutPatient()
                                     {
-                                        continue;
-                                    }
-                                    if (target.Type == "Depth")
-                                    {
-                                        is_cylinder = true;
-                                        OutPatient outPatient = new OutPatient()
-                                        {
-                                            PatientID = patient.MRN,
-                                            Year = planClass.Review.ReviewTime.Year,
-                                            DateTreated = $"{planClass.Review.ReviewTime.Month:D2}" +
-                                                            $"/{planClass.Review.ReviewTime.Day:D2}" +
-                                                            $"/{planClass.Review.ReviewTime.Year}",
-                                            TreatmentType = planClass.PlanType,
-                                            CourseName = course.Name,
-                                            PlanName = planClass.PlanName,
-                                            Type = target.Type,
-                                            Depth = target.Value,
-                                            Notes = prescription.Notes.Replace("\n", " ").Replace("\r", " "),
-                                            DosePerFraction = target.DosePerFraction,
-                                            NumberOfFractions = target.NumberOfFractions
-                                        };
-                                        added = true;
-                                        outPatients.Add(outPatient);
-                                        break;
-                                    }
-                                }
-                                if (added)
-                                {
+                                        PatientID = patient.MRN,
+                                        Year = planClass.Review.ReviewTime.Year,
+                                        DateTreated = $"{planClass.Review.ReviewTime.Month:D2}" +
+                                                        $"/{planClass.Review.ReviewTime.Day:D2}" +
+                                                        $"/{planClass.Review.ReviewTime.Year}",
+                                        TreatmentType = planClass.PlanType,
+                                        CourseName = course.Name,
+                                        PlanName = planClass.PlanName,
+                                        Type = target.Type,
+                                        Depth = target.Value,
+                                        Notes = prescription.Notes.Replace("\n", " ").Replace("\r", " "),
+                                        DosePerFraction = target.DosePerFraction,
+                                        NumberOfFractions = target.NumberOfFractions
+                                    };
+                                    added = true;
+                                    outPatients.Add(outPatient);
                                     break;
                                 }
-                                else if (applicatorSet.Applicators.Count == 1)
-                                {
-                                    ApplicatorClass applicator = applicatorSet.Applicators.FirstOrDefault();
-                                    if (applicator.Id.ToLower().Contains("cyli"))
-                                    {
-                                        is_cylinder = true;
-                                        OutPatient outPatient = new OutPatient()
-                                        {
-                                            PatientID = patient.MRN,
-                                            Year = planClass.Review.ReviewTime.Year,
-                                            DateTreated = $"{planClass.Review.ReviewTime.Month:D2}" +
-                                                            $"/{planClass.Review.ReviewTime.Day:D2}" +
-                                                            $"/{planClass.Review.ReviewTime.Year}",
-                                            TreatmentType = planClass.PlanType,
-                                            CourseName = course.Name,
-                                            PlanName = planClass.PlanName,
-                                            Type = "",
-                                            Depth = 0,
-                                            Notes = prescription.Notes.Replace("\n", " ").Replace("\r", " "),
-                                            DosePerFraction = applicatorSet.Prescription.PrescriptionTargets[0].DosePerFraction,
-                                            NumberOfFractions = applicatorSet.Prescription.PrescriptionTargets[0].NumberOfFractions
-                                        };
-                                        added = true;
-                                        outPatients.Add(outPatient);
-                                    }
-                                }
-                                if (added)
-                                {
-                                    break;
-                                }
-
                             }
+                            if (added)
+                            {
+                                break;
+                            }
+                            else if (applicatorSet.Applicators.Count == 1)
+                            {
+                                ApplicatorClass applicator = applicatorSet.Applicators.FirstOrDefault();
+                                if (applicator.Id.ToLower().Contains("cyli"))
+                                {
+                                    is_cylinder = true;
+                                    OutPatient outPatient = new OutPatient()
+                                    {
+                                        PatientID = patient.MRN,
+                                        Year = planClass.Review.ReviewTime.Year,
+                                        DateTreated = $"{planClass.Review.ReviewTime.Month:D2}" +
+                                                        $"/{planClass.Review.ReviewTime.Day:D2}" +
+                                                        $"/{planClass.Review.ReviewTime.Year}",
+                                        TreatmentType = planClass.PlanType,
+                                        CourseName = course.Name,
+                                        PlanName = planClass.PlanName,
+                                        Type = "",
+                                        Depth = 0,
+                                        Notes = prescription.Notes.Replace("\n", " ").Replace("\r", " "),
+                                        DosePerFraction = applicatorSet.Prescription.PrescriptionTargets[0].DosePerFraction,
+                                        NumberOfFractions = applicatorSet.Prescription.PrescriptionTargets[0].NumberOfFractions
+                                    };
+                                    added = true;
+                                    outPatients.Add(outPatient);
+                                }
+                            }
+                            if (added)
+                            {
+                                break;
+                            }
+
                         }
                         if (is_cylinder)
                         {

@@ -45,7 +45,8 @@ namespace UCSD_FindingBrachySkin
                         }
                         if (planClass.PlanType == "Brachy")
                         {
-                            foreach (ApplicatorSetClass applicatorSet in planClass.ApplicatorSets)
+                            ApplicatorSetClass applicatorSet = planClass.ApplicatorSet;
+                            if (applicatorSet != null)
                             {
                                 PrescriptionClass prescription = applicatorSet.Prescription;
                                 if (prescription == null)

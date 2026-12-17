@@ -69,26 +69,24 @@ namespace DataMining
                                 addPatient = true;
                             }
                             continue;
-                            foreach (BeamSetClass beamSet in treatment.BeamSets)
+                            BeamSetClass beamSet = treatment.BeamSet;
+                            FractionDoseClass fractionDose = beamSet.FractionDose;
+                            if (fractionDose is null)
                             {
-                                FractionDoseClass fractionDose = beamSet.FractionDose;
-                                if (fractionDose is null)
+                                continue;
+                            }
+                            foreach (RegionOfInterestDose doseROI in fractionDose.DoseROIs)
+                            {
+                                if (doseROI.Name.ToLower().Contains("paro"))
                                 {
-                                    continue;
-                                }
-                                foreach (RegionOfInterestDose doseROI in fractionDose.DoseROIs)
-                                {
-                                    if (doseROI.Name.ToLower().Contains("paro"))
+                                    if (doseROI.AbsoluteDose[0] > 800)
                                     {
-                                        if (doseROI.AbsoluteDose[0] > 800)
-                                        {
-                                            addPatient = true;
-                                            Console.WriteLine($"{patient.MRN},{course.Name},{treatment.PlanName}");
-                                            break;
-                                        }
+                                        addPatient = true;
+                                        Console.WriteLine($"{patient.MRN},{course.Name},{treatment.PlanName}");
+                                        break;
                                     }
-
                                 }
+
                             }
                         }
                         if (treatment.PlanType.ToLower().Contains("brachy"))

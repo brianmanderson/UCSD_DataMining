@@ -105,21 +105,16 @@ namespace DataMining
                         {
                             continue;
                         }
-                        if (planClass.ApplicatorSets != null)
+                        if (planClass.ApplicatorSet != null)
                         {
-                            foreach (ApplicatorSetClass applicatorSet in planClass.ApplicatorSets)
-                            {
-                                FractionDoseClass fractionDose = applicatorSet.FractionDose;
-                                CheckFractionDose(treatmentPlans, fractionDose, planClass, course.Name);
-                            }
+                            ApplicatorSetClass applicatorSet = planClass.ApplicatorSet;
+                            FractionDoseClass fractionDose = applicatorSet.FractionDose;
+                            CheckFractionDose(treatmentPlans, fractionDose, planClass, course.Name);
                         }
-                        if (planClass.BeamSets != null)
+                        if (planClass.BeamSet != null)
                         {
-                            foreach (BeamSetClass beamSet in planClass.BeamSets)
-                            {
-                                FractionDoseClass fractionDose = beamSet.FractionDose;
-                                CheckFractionDose(treatmentPlans, fractionDose, planClass, course.Name);
-                            }
+                            FractionDoseClass fractionDose = planClass.BeamSet.FractionDose;
+                            CheckFractionDose(treatmentPlans, fractionDose, planClass, course.Name);
                         }
                     }
                 }

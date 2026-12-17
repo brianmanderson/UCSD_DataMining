@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11911.148 stable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataMiningBrachy", "DataMiningBrachy\DataMiningBrachy.csproj", "{6914300D-CF72-4D89-A527-33663B84DCA5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataMining", "DataMiningBrachy\DataMining.csproj", "{6914300D-CF72-4D89-A527-33663B84DCA5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataBaseStructure", "..\..\Make_Raystation_Data_StructureCSharp\DataBaseStructure\DataBaseStructure.csproj", "{B0EBDE38-9CFD-4C07-A7C3-C2CABA2F73FE}"
 EndProject
@@ -19,9 +19,19 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FindingHighModulationPatien
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FindingHAPatients", "..\..\UCSD_DataMining\FindingHAPatients\FindingHAPatients.csproj", "{7E3AD28F-AC0E-464D-807D-A04D386BC7B2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GUIApplication", "..\..\DataMiningGUI\GUIApplication\GUIApplication.csproj", "{C0B8D875-1C2B-4171-9236-0B6CB77DAF77}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SendEmailCSharp", "..\..\SendEmailCSharp\SendEmailCSharp.csproj", "{8BB6D5C3-FDFF-4D21-8C6E-994E7E3BA2B4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TreatmentPredictions", "..\..\UCSD_PredictingPatients\MainRunConsole\TreatmentPredictions.csproj", "{D08B5E54-0C51-47CC-BC8B-5AFB4CCFBCB2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TreatmentTimeStamps", "..\..\UCSD_AriaCSharpQueries\TreatmentTimeStamps\TreatmentTimeStamps.csproj", "{C149AFA5-BF89-435D-946F-D10F0DEFC64E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseQueriesStructure", "..\..\UCSD_AriaCSharpQueries\BaseQueries\BaseQueriesStructure\BaseQueriesStructure.csproj", "{88FD8DA3-F09C-44BA-982D-32F86247683A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UpdatingToolsLibrary", "..\..\Make_Raystation_Data_StructureCSharp\UpdatingToolsLibrary\UpdatingToolsLibrary.csproj", "{E68883A2-363D-467C-8293-2BF035095C76}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MainRun", "..\..\BigROCDataMining\MainRun\MainRun.csproj", "{F593FD03-B2FE-4CA2-B6E5-D74A73E50508}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExportDicom", "..\..\BigROCDataMining\ExportDicom\ExportDicom.csproj", "{C39A5752-FF4D-4E50-A066-025B746AE231}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -61,14 +71,34 @@ Global
 		{7E3AD28F-AC0E-464D-807D-A04D386BC7B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7E3AD28F-AC0E-464D-807D-A04D386BC7B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7E3AD28F-AC0E-464D-807D-A04D386BC7B2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C0B8D875-1C2B-4171-9236-0B6CB77DAF77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C0B8D875-1C2B-4171-9236-0B6CB77DAF77}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C0B8D875-1C2B-4171-9236-0B6CB77DAF77}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C0B8D875-1C2B-4171-9236-0B6CB77DAF77}.Release|Any CPU.Build.0 = Release|Any CPU
 		{8BB6D5C3-FDFF-4D21-8C6E-994E7E3BA2B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8BB6D5C3-FDFF-4D21-8C6E-994E7E3BA2B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8BB6D5C3-FDFF-4D21-8C6E-994E7E3BA2B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8BB6D5C3-FDFF-4D21-8C6E-994E7E3BA2B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D08B5E54-0C51-47CC-BC8B-5AFB4CCFBCB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D08B5E54-0C51-47CC-BC8B-5AFB4CCFBCB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D08B5E54-0C51-47CC-BC8B-5AFB4CCFBCB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D08B5E54-0C51-47CC-BC8B-5AFB4CCFBCB2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C149AFA5-BF89-435D-946F-D10F0DEFC64E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C149AFA5-BF89-435D-946F-D10F0DEFC64E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C149AFA5-BF89-435D-946F-D10F0DEFC64E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C149AFA5-BF89-435D-946F-D10F0DEFC64E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88FD8DA3-F09C-44BA-982D-32F86247683A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88FD8DA3-F09C-44BA-982D-32F86247683A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88FD8DA3-F09C-44BA-982D-32F86247683A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88FD8DA3-F09C-44BA-982D-32F86247683A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68883A2-363D-467C-8293-2BF035095C76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68883A2-363D-467C-8293-2BF035095C76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68883A2-363D-467C-8293-2BF035095C76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68883A2-363D-467C-8293-2BF035095C76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F593FD03-B2FE-4CA2-B6E5-D74A73E50508}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F593FD03-B2FE-4CA2-B6E5-D74A73E50508}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F593FD03-B2FE-4CA2-B6E5-D74A73E50508}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F593FD03-B2FE-4CA2-B6E5-D74A73E50508}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C39A5752-FF4D-4E50-A066-025B746AE231}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C39A5752-FF4D-4E50-A066-025B746AE231}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C39A5752-FF4D-4E50-A066-025B746AE231}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C39A5752-FF4D-4E50-A066-025B746AE231}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
